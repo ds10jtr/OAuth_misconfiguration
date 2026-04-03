@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant Attacker
+    participant Victim
+    participant VictimServer as victim.com
+    participant OAuth as Naver OAuth
+
+    Attacker->>VictimServer: /login 접속 (공격자 자신이 OAuth 플로우 시작)
+    VictimServer->>Attacker: 로그인 페이지 응답
+    Attacker->>OAuth: 공격자 계정 로그인
+    OAuth-->>Attacker: code=ATTACKER_CODE (콜백 URL을 callback URL은 방문하지 않고 code만 확보)
+    Note left of Attacker: 피싱사이트에 ATTACKER_CODE를 삽입
+    Attacker->>Victim: 피싱 링크 전달 (http://localhost:5001/phishing)
+    Note right of Victim: 피해자 피싱 링크 클릭 
+    Victim->>VictimServer: /callback?code=ATTACKER_CODE
+    Note right of VictimServer: state 검증 없음
+
+    VictimServer-->>Victim: 공격자 계정 로그인 완료

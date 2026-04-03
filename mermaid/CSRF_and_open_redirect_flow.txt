@@ -1,0 +1,36 @@
+sequenceDiagram
+    participant Attacker as 공격자
+    participant Victim as 피해자
+    participant VictimServer as victim.com
+    participant OAuth as 네이버 OAuth
+
+    %% 1. 피싱 링크
+    Attacker->>Victim: 피싱 링크 전송\n/login?next=attacker.com/csrf-auto
+    Note right of Victim: victim 도메인이라 신뢰
+    %% 2. 정상 OAuth 로그인
+    Victim->>VictimServer: /login 접속
+    Victim->>OAuth: 네이버 로그인 (본인 계정)
+    OAuth-->>Victim: 인증 완료
+
+    %% 3. callback 처리
+    Victim->>VictimServer: /callback?code=VICTIM_CODE
+    VictimServer->>OAuth: code → access token 교환
+    OAuth-->>VictimServer: access token
+
+    VictimServer-->>Victim: 정상 로그인 완료
+    Note right of Victim: 피해자 계정으로 로그인 상태
+
+    %% Open Redirect
+    VictimServer-->>Victim: attacker.com/csrf-auto 로 redirect
+
+    %% 4. CSRF 자동 공격
+    Victim->>Attacker: /csrf-auto 페이지 로드
+    Note right of Victim: 페이지 로드시 자동 실행
+
+    Attacker->>VictimServer: /callback?code=ATTACKER_CODE
+    Note right of VictimServer: state 검증 없음
+
+
+    VictimServer-->>Victim: 공격자 계정으로 세션 덮어쓰기
+
+    Note right of Victim: 최종 상태 공격자 계정으로 로그인됨

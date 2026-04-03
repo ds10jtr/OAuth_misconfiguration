@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><title>Victim Site</title></head>
+<body>
+<h1>Victim Site (취약한 OAuth 클라이언트)</h1>
+<hr>
+{% if user %}
+  <p>로그인됨: <strong>{{ user.name }}</strong> ({{ user.email }})</p>
+  <a href="/profile">프로필</a> | <a href="/logout">로그아웃</a>
+{% else %}
+  <p>로그인되지 않음</p>
+  <a href="/login">네이버로 로그인</a>
+{% endif %}
+</body>
+</html>

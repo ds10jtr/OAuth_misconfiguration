@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><title>프로필</title></head>
+<body>
+<h1>내 프로필</h1>
+<hr>
+<ul>
+  <li>이름: {{ user.name }}</li>
+  <li>이메일: {{ user.email }}</li>
+  <li>닉네임: {{ user.nickname }}</li>
+  <li>ID: {{ user.id }}</li>
+</ul>
+<a href="/logout">로그아웃</a> | <a href="/">홈</a>
+</body>
+</html>
